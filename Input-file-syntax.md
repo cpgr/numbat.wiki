@@ -24,7 +24,7 @@ For a 3D model, three variables are required: one *concentration* variable and t
 
 ### Kernels ###
 
-Three kernels are required for a 2D model: 
+Three kernels are required for a 2D model: a *DarcyDDC* kernel for the *streamfunction* variable, a *ConvectionDiffusionDDC* kernel for the *concentration* variable, and a *TimeDerivative* kernel also for the *concentration* variable. An example for an isotropic model is
 
     [Kernels]
       [./TwoDDarcyDDC]
