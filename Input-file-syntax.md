@@ -1,7 +1,10 @@
 Every Numbat input file must contain the appropriate variables and kernels (where the equations are implemented).
 
 A working example of a 2D problem can be found at https://github.com/cpgr/numbat/blob/master/examples/2D/2Dddc.i
+
 A working example of a 3D problem can be found at https://github.com/cpgr/numbat/blob/master/examples/3D/3Dddc.i
+
+Details of the input file syntax are given below.
 
 ## Variables ##
 
