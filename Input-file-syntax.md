@@ -10,3 +10,18 @@ For a 2D model, the simulation must have two variables: *concentration* and *str
       [./streamfunction]  
       [../]  
     []    
+
+For a 3D model, three variables are required: one *concentration* variable and two *streamfunction* variables corresponding to the *x* and *y* components. This can be implemented in the input file using:
+
+    [Variables]  
+      [./concentration]  
+      [../]  
+      [./streamfunctionx]  
+      [../]  
+      [./streamfunctiony]  
+      [../]  
+    []    
+
+### Kernels ###
+
+Three kernels are required
