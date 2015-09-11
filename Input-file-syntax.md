@@ -27,19 +27,19 @@ For a 3D model, three variables are required: one *concentration* variable and t
 Three kernels are required for a 2D model: 
 
     [Kernels]
-  [./TwoDDarcyDDC]
-    type = DarcyDDC
-    variable = streamfunction
-    concentration_variable = concentration
-  [../]
-  [./TwoDConvectionDiffusionDDC]
-    type = ConvectionDiffusionDDC
-    variable = concentration
-    streamfunction_variable = streamfunction
-    coeff_tensor = '1 0 0 0 1 0 0 0 1'
-  [../]
-  [./TimeDerivative]
-    type = TimeDerivative
-    variable = concentration
-  [../]
+      [./TwoDDarcyDDC]
+        type = DarcyDDC
+        variable = streamfunction
+        concentration_variable = concentration
+      [../]
+      [./TwoDConvectionDiffusionDDC]
+        type = ConvectionDiffusionDDC
+        variable = concentration
+        streamfunction_variable = streamfunction
+        coeff_tensor = '1 0 0 0 1 0 0 0 1'
+      [../]
+      [./TimeDerivative]
+        type = TimeDerivative
+        variable = concentration
+      [../]
     []
