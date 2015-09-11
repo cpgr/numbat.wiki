@@ -1,0 +1,1 @@
+A simple Numbat input file looks like
