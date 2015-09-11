@@ -1,1 +1,1 @@
-Welcome to the numbat wiki!
+Numbat: high-resolution simulations of density-driven convective mixing in porous media
