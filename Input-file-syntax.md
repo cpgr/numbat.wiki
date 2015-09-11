@@ -43,3 +43,32 @@ Three kernels are required for a 2D model: a *DarcyDDC* kernel for the *streamfu
         variable = concentration
       [../]
     []
+
+For 3D models, an additional *DarcyDDC* kernel is required for the additional stream function variable. An example of the kernels block for a 3D isotropic model is
+
+    [Kernels]
+      [./ThreeDDarcyDDCx]
+        type = DarcyDDC
+        variable = streamfunctionx
+        concentration_variable = concentration
+        component = x
+      [../]
+      [./ThreeDDarcyDDCy]
+        type = DarcyDDC
+        variable = streamfunctiony
+        concentration_variable = concentration
+        component = y
+      [../]
+      [./ThreeDConvectionDiffusionDDC]
+        type = ConvectionDiffusionDDC
+        variable = concentration
+        streamfunction_variable = 'streamfunctionx streamfunctiony'
+        coeff_tensor = '1 0 0 0 1 0 0 0 1'
+      [../]
+      [./TimeDerivative]
+        type = TimeDerivative
+        variable = concentration
+      [../]
+    []
+
+In the 3D case, it is important to note that the *DarcyDDC* kernel must specify the component that it applies to, and that the *streamfunction_variable* keyword in the *ConvectionDiffusionDDC* kernel must contain both *streamfunction* variables ordered by the *x* component then the *y* component.
