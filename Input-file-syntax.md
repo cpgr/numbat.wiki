@@ -78,3 +78,77 @@ For 3D models, an additional *DarcyDDC* kernel is required for the additional st
     []
 
 In the 3D case, it is important to note that the *DarcyDDC* kernel must specify the component that it applies to, and that the *streamfunction_variable* keyword in the *ConvectionDiffusionDDC* kernel must contain both *streamfunction* variables ordered by the *x* component then the *y* component.
+
+### Velocity components ###
+
+The velocity components in the *x* and *y* directions (in 2D), and *x*, *y*, and *z* directions in 3D can be calculated using the auxiliary system. These velocity components are calculated using the streamfunction(s), see the governing equations for details.
+
+In the 2D case, two auxiliary variables, *u* and *w*, can be defined for the horizontal and vertical velocity components, respectively. Importantly, these auxiliary variables **must** have constant monomial shape functions (these are referred to as *elemental* variables, as the value is constant over each mesh element). This restriction is due to the gradient of the streamfunction variable(s) being undefined for *nodal* auxiliary variables (for example, those using linear Lagrange shape functions). An example of the input syntax for the 2D case is
+
+    [AuxVariables]
+      [./u]
+        order = CONSTANT
+        family = MONOMIAL
+      [../]
+      [./w]
+        order = CONSTANT
+        family = MONOMIAL
+      [../]
+    []
+
+For the 3D case, there is an additional horizontal velocity component (*v*), so the input syntax is
+
+    [AuxVariables]
+      [./u]
+        order = CONSTANT
+        family = MONOMIAL
+      [../]
+      [./v]
+        order = CONSTANT
+        family = MONOMIAL
+      [../]
+      [./w]
+        order = CONSTANT
+        family = MONOMIAL
+      [../]
+    []
+
+The velocity components are calculated by *VelocityDDCAux* AuxKernels, one for each component. For the 2D case, the input syntax is
+
+    [AuxKernels]
+      [./uAux]
+        type = VelocityDDCAux
+        variable = u
+        component = x
+        streamfunction_variable = streamfunction
+      [../]
+      [./wAux]
+        type = VelocityDDCAux
+        variable = w
+        component = y
+        streamfunction_variable = streamfunction
+      [../]
+    []
+
+For the 3D case, three AuxKernels are required. Note that both streamfunction variables must be given, in the correct order (*x* then *y*). An example of the input syntax is
+
+    [AuxKernels]
+      [./uAux]
+        type = VelocityDDCAux
+        variable = u
+        component = x
+        streamfunction_variable = 'streamfunctionx streamfunctiony'
+      [../]
+      [./vAux]
+        type = VelocityDDCAux
+        variable = v
+        component = y
+        streamfunction_variable = 'streamfunctionx streamfunctiony'
+      [../]
+      [./wAux]
+        type = VelocityDDCAux
+        variable = w
+        component = z
+        streamfunction_variable = 'streamfunctionx streamfunctiony'
+      [../]
+    []
